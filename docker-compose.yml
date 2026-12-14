@@ -8,8 +8,10 @@ services:
       POSTGRES_DB: labs
   localstack:
     image: localstack/localstack
+    ports:
+      - "4566:4566"
     environment:
-      LOCALSTACK_AUTH_TOKEN: ls-hIheYOCU-WasA-poko-1312-QOwU402114c8
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN}
   lab:
     build: .
     profiles: ["tools"]
